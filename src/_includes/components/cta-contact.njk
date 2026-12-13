@@ -1,9 +1,21 @@
-<section class="py-20 bg-primary text-white">
-  <div class="container mx-auto px-4 text-center">
-    <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4">{{ cta_title or "Vous avez un projet en tête ?" }}</h2>
-    <p class="text-lg text-sand mb-8">{{ cta_subtitle or "Fresque, vitrine ou illustration — parlons-en." }}</p>
-    <a href="/contact/" class="inline-block bg-white text-primary hover:bg-cream px-8 py-4 rounded-lg font-semibold transition-colors">
-      {{ cta_button_label or "Demander un devis gratuit" }}
-    </a>
-  </div>
-</section>
+{#
+  Bloc d'appel à l'action, sur panneau indigo. Tous les paramètres ont un texte par défaut.
+  Usage : {% from "components/cta-contact.njk" import ctaContact %}
+          {{ ctaContact() }}
+          {{ ctaContact(title = "…", titleEm = "…", text = "…", buttonLabel = "…") }}
+#}
+{% from "components/ds.njk" import button, richTitle %}
+
+{% macro ctaContact(title = "", titleEm = "", text = "", buttonLabel = "", href = "/contact/") %}
+{%- set _title = title or "Vous avez un projet en tête ?" -%}
+{%- set _titleEm = titleEm or ("en tête ?" if not title) -%}
+<div class="pt-panel-inset">
+  <section class="mx-panel-inset flex flex-col items-center gap-6 rounded-panel bg-panel px-panel-padding py-section-spacing text-center text-on-panel [--focus-ring:var(--on-panel)]">
+    <h2 class="m-0 font-serif text-h2">{{ richTitle(_title, _titleEm, true) }}</h2>
+    <p class="m-0 max-w-[520px] text-body-lg text-on-panel-muted">{{ text or "Fresque, vitrine ou illustration — parlons-en." }}</p>
+    <div class="mt-2 flex flex-wrap justify-center gap-3">
+      {{ button(buttonLabel or "Demander un devis gratuit", href) }}
+    </div>
+  </section>
+</div>
+{% endmacro %}

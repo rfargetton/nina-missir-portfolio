@@ -1,0 +1,93 @@
+/* Nina Missir — design tokens (repris du design system « Nina Missir », tokens.json) */
+:root {
+  --indigo: #283044;
+  --gold: #d79a2a;
+  --ivory: #fffbeb;
+  --white: #ffffff;
+
+  --indigo-50: #f5f6fa;
+  --indigo-100: #eaedf4;
+  --indigo-200: #d1d8e6;
+  --indigo-300: #a8b6d1;
+  --indigo-400: #798eb7;
+  --indigo-500: #58709f;
+  --indigo-600: #455984;
+  --indigo-700: #39486b;
+  --indigo-800: #323e5a;
+  --indigo-900: var(--indigo);
+  --indigo-950: #1e2433;
+
+  /* Rôles */
+  --surface: var(--ivory);
+  --surface-alt: var(--indigo-100);
+  --surface-raised: var(--white);
+  --surface-muted: var(--indigo-200);
+  --panel: var(--indigo-900);
+  --on-panel: var(--ivory);
+  --on-panel-muted: var(--indigo-300);
+  --ink: var(--indigo-900);
+  --ink-muted: var(--indigo-600);
+  --line: var(--indigo-200);
+  --line-on-panel: var(--indigo-700);
+  --accent: var(--gold);
+  --overlay-shade: rgba(40, 48, 68, 0.55);
+  --focus-ring: var(--indigo-900);
+  --shadow-none: none;
+
+  /* Espacements */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --content-width: 1400px;
+
+  /* Mise en page — tous les blocs s'alignent sur la même ligne de texte :
+     bord de l'écran → layout-margin → bord du panneau → panel-padding → texte.
+     Les sections claires reprennent la même distance (layout-gutter). */
+  --layout-margin: var(--space-5);                                  /* marge extérieure */
+  --panel-inset: var(--layout-margin);                              /* retrait des panneaux = marge extérieure */
+  --panel-padding: var(--space-5);                                  /* retrait horizontal du texte dans un panneau */
+  --layout-gutter: calc(var(--layout-margin) + var(--panel-padding)); /* bord de l'écran → texte */
+  --section-spacing: var(--space-24);                               /* padding vertical des sections */
+  --stack-gap: var(--space-12);                                     /* titre de section → contenu */
+  --grid-gap: var(--layout-margin);                                 /* entre les cartes */
+  --card-padding: var(--space-6);                                   /* intérieur des cartes */
+
+  /* Rayons */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 100px;
+
+  /* Typographie */
+  --fs-hero: 168px;
+  --fs-h2: 72px;
+  --fs-stat: 60px;
+  --fs-wordmark: 26px;
+  --fs-h3: 24px;
+  --fs-body-lg: 18px;
+  --fs-body: 16px;
+  --fs-label: 15px;
+  --fs-eyebrow: 12px;
+  --fs-question: 22px;
+  --border-hairline: 1px;
+  --border-focus: 2px;
+  --font-serif: "Alegreya", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* Téléphone (sous le point de rupture sm de Tailwind) : on resserre l'échelle, les rapports restent les mêmes */
+@media (width < 40rem) {
+  :root {
+    --layout-margin: var(--space-3);
+    --section-spacing: var(--space-16);
+    --stack-gap: var(--space-8);
+  }
+}

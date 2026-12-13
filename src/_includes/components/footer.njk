@@ -1,33 +1,31 @@
-<footer class="bg-bark text-sand py-12">
-  <div class="container mx-auto px-4">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-      <div>
-        <h3 class="font-serif font-semibold text-white text-xl mb-4">{{ site.title }}</h3>
-        <p class="text-sm">{{ site.description }}</p>
+<footer class="mx-panel-inset mb-panel-inset rounded-panel bg-panel px-panel-padding pt-16 pb-8 text-on-panel [--focus-ring:var(--on-panel)]">
+  <div class="mx-auto flex max-w-content flex-col gap-12">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div class="flex flex-col gap-3">
+        <p class="m-0 font-serif text-wordmark">{{ site.title }}</p>
+        <p class="m-0 max-w-[30ch] text-body text-on-panel-muted">{{ site.description }}</p>
       </div>
       <div>
-        <h3 class="font-semibold text-white mb-4">Services</h3>
-        <ul class="space-y-2">
+        <p class="m-0 mb-2 text-eyebrow uppercase text-accent">Services</p>
+        <ul class="m-0 flex list-none flex-col gap-3 p-0 text-label font-normal">
           {% for service in collections.services %}
-            <li>
-              <a href="{{ service.url }}" class="text-sm hover:text-white transition-colors">{{ service.data.title }}</a>
-            </li>
+            <li><a href="{{ service.url }}" class="hover:text-accent">{{ service.data.title }}</a></li>
           {% endfor %}
         </ul>
       </div>
       <div>
-        <h3 class="font-semibold text-white mb-4">Contact</h3>
-        <p class="text-sm">{{ site.phone }}</p>
-        <p class="text-sm"><a href="mailto:{{ site.email }}" class="hover:text-white">{{ site.email }}</a></p>
-        <p class="text-sm">{{ site.address }}</p>
-        {% if site.linkedin %}
-          <p class="text-sm mt-2"><a href="{{ site.linkedin }}" class="hover:text-white" target="_blank" rel="noopener">LinkedIn</a></p>
-        {% endif %}
+        <p class="m-0 mb-2 text-eyebrow uppercase text-accent">Contact</p>
+        <ul class="m-0 flex list-none flex-col gap-3 p-0 text-label font-normal">
+          {% if site.phone %}<li><a href="tel:{{ site.phone | replace(' ', '') }}" class="hover:text-accent">{{ site.phone }}</a></li>{% endif %}
+          {% if site.email %}<li><a href="mailto:{{ site.email }}" class="hover:text-accent">{{ site.email }}</a></li>{% endif %}
+          {% if site.address %}<li>{{ site.address }}</li>{% endif %}
+          {% if site.linkedin %}<li><a href="{{ site.linkedin }}" target="_blank" rel="noopener" class="hover:text-accent">LinkedIn</a></li>{% endif %}
+        </ul>
       </div>
     </div>
-    <div class="border-t border-white/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
-      <p>&copy; {{ "now" | date("YYYY") }} {{ site.title }}. Tous droits réservés.</p>
-      <a href="/mentions-legales/" class="hover:text-white">Mentions légales</a>
+    <div class="flex flex-wrap justify-between gap-4 border-t border-line-on-panel pt-6 text-sm text-on-panel-muted">
+      <p class="m-0">&copy; {{ "now" | date("YYYY") }} {{ site.title }}. Tous droits réservés.</p>
+      <a href="/mentions-legales/" class="hover:text-on-panel">Mentions légales</a>
     </div>
   </div>
 </footer>

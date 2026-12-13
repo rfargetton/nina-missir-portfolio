@@ -3,7 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const menu = document.getElementById("nav-menu");
 
   toggle?.addEventListener("click", () => {
-    menu?.classList.toggle("hidden");
-    menu?.classList.toggle("flex");
+    const open = menu?.dataset.open === "true";
+    if (menu) menu.dataset.open = String(!open);
+    toggle.setAttribute("aria-expanded", String(!open));
   });
 });

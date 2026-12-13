@@ -1,15 +1,21 @@
+{#
+  Carte projet.
+  Usage : {% from "components/project-card.njk" import projectCard %}
+          {{ projectCard(project) }}                  sur fond clair
+          {{ projectCard(project, onPanel = true) }}  sur un panneau indigo
+#}
+{% macro projectCard(project, onPanel = false) %}
 <a href="{{ project.url }}" data-project-card data-services="{{ project.data.services | join(',') }}"
-   class="group block overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow bg-white">
-  <div class="overflow-hidden h-64 bg-sand">
+   class="group flex flex-col gap-4 rounded-card {{ 'text-on-panel' if onPanel else 'text-ink' }}">
+  <div class="relative aspect-4/3 overflow-hidden rounded-card {{ 'bg-indigo-800' if onPanel else 'bg-surface-muted' }}">
     {% if project.data.image %}
-      <img src="{{ project.data.image }}" alt="{{ project.data.title }}"
-           class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
-    {% else %}
-      <div class="w-full h-full bg-gradient-to-br from-primary to-moss"></div>
+      <img src="{{ project.data.image }}" alt="{{ project.data.title }}" loading="lazy" decoding="async"
+           class="block size-full object-cover transition-transform duration-600 group-hover:scale-103 motion-reduce:transition-none">
     {% endif %}
   </div>
-  <div class="p-4">
-    <h3 class="font-serif font-semibold text-lg mb-2 group-hover:text-primary transition-colors">{{ project.data.title }}</h3>
-    <p class="text-sm text-bark/60">{{ project.data.date | date("MMMM YYYY") }}{% if project.data.location %} · {{ project.data.location }}{% endif %}</p>
+  <div class="flex flex-col items-start gap-2 border-t pt-3 {{ 'border-line-on-panel' if onPanel else 'border-line' }}">
+    <h3 class="m-0 font-serif text-h3">{{ project.data.title }}</h3>
+    <p class="m-0 text-sm {{ 'text-on-panel-muted' if onPanel else 'text-ink-muted' }}">{{ project.data.date | date("MMMM YYYY") }}{% if project.data.location %} · {{ project.data.location }}{% endif %}</p>
   </div>
 </a>
+{% endmacro %}

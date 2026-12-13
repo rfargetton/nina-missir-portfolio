@@ -53,17 +53,26 @@ collections:
         fields:
           - { label: "Accroche", name: "eyebrow", widget: "string" }
           - { label: "Titre principal", name: "title", widget: "string" }
+          - { label: "Partie du titre en italique (2e ligne)", name: "hero_title_em", widget: "string", required: false, hint: "Recopier exactement la fin du titre, ex. « Missir »" }
           - { label: "Description", name: "description", widget: "text" }
-          - { label: "Image de fond (bannière)", name: "hero_image", widget: "image", required: false }
+          - { label: "Photo de la bannière", name: "hero_image", widget: "image", required: false }
+          - { label: "Description de la photo (accessibilité)", name: "hero_image_alt", widget: "string", required: false }
           - { label: "Texte bouton principal", name: "hero_cta1_label", widget: "string" }
           - { label: "Texte bouton secondaire", name: "hero_cta2_label", widget: "string" }
-          - { label: "Titre section Services", name: "services_title", widget: "string" }
+          - { label: "Surtitre section Services", name: "services_title", widget: "string" }
+          - { label: "Titre section Services", name: "services_heading", widget: "string", required: false }
+          - { label: "Partie du titre Services en italique", name: "services_heading_em", widget: "string", required: false }
           - { label: "Sous-titre section Services", name: "services_subtitle", widget: "text" }
-          - { label: "Titre section Projets", name: "projects_title", widget: "string" }
+          - { label: "Surtitre section Projets", name: "projects_title", widget: "string" }
+          - { label: "Titre section Projets", name: "projects_heading", widget: "string", required: false }
+          - { label: "Partie du titre Projets en italique", name: "projects_heading_em", widget: "string", required: false }
           - { label: "Sous-titre section Projets", name: "projects_subtitle", widget: "text" }
           - { label: "Texte bouton Projets", name: "projects_cta_label", widget: "string" }
-          - { label: "Titre section Témoignages", name: "testimonials_title", widget: "string" }
+          - { label: "Surtitre section Témoignages", name: "testimonials_title", widget: "string" }
+          - { label: "Titre section Témoignages", name: "testimonials_heading", widget: "string", required: false }
+          - { label: "Partie du titre Témoignages en italique", name: "testimonials_heading_em", widget: "string", required: false }
           - { label: "Titre bloc contact", name: "cta_title", widget: "string" }
+          - { label: "Partie du titre contact en italique", name: "cta_title_em", widget: "string", required: false }
           - { label: "Sous-titre bloc contact", name: "cta_subtitle", widget: "text" }
           - { label: "Texte bouton contact", name: "cta_button_label", widget: "string" }
 

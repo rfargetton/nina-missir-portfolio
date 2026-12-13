@@ -1,8 +1,18 @@
 @import "tailwindcss";
 @config "../../../tailwind.config.js";
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap");
+/* Valeurs du design system Nina Missir, exposées en classes par tailwind.config.js */
+@import "./tokens.css";
 
+@layer base {
+  /* Focus clavier commun ; sur un panneau sombre, l'élément pose [--focus-ring:var(--on-panel)] */
+  :focus-visible {
+    outline: var(--border-focus) solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Anciennes classes, encore utilisées par les pages pas encore migrées */
 @layer components {
   .badge {
     @apply inline-block px-3 py-1 bg-sand text-bark rounded-full text-sm;

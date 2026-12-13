@@ -1,6 +1,7 @@
 ---
 layout: base.njk
 ---
+{% from "components/cta-contact.njk" import ctaContact %}
 
 <header class="bg-gradient-to-r from-bark to-primary text-white py-16">
   <div class="container mx-auto px-4">
@@ -19,4 +20,4 @@ layout: base.njk
   </div>
 </section>
 
-{% include "components/cta-contact.njk" %}
+{{ ctaContact() }}

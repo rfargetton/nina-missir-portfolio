@@ -1,0 +1,64 @@
+{#
+  Macros du design system Nina Missir, en classes Tailwind (tokens : tailwind.config.js).
+  Usage : {% from "components/ds.njk" import button, eyebrow, richTitle, sectionHeading %}
+  `onPanel` = true pour un élément posé sur un panneau indigo.
+#}
+
+{# Titre dont la partie `em` (extrait de `title`) passe en italique sur sa propre ligne. #}
+{% macro richTitle(title, em, onPanel = false) -%}
+  {%- if em and title and title.indexOf(em) >= 0 -%}
+    {%- set i = title.indexOf(em) -%}
+    {{ title.slice(0, i) }}<em class="block italic {{ 'text-accent' if onPanel }}">{{ em }}</em>{{ title.slice(i + em.length) }}
+  {%- else -%}
+    {{ title }}
+  {%- endif -%}
+{%- endmacro %}
+
+{# Surtitre en capitales, précédé d'un point doré #}
+{% macro eyebrow(text, onPanel = false) -%}
+  <p class="m-0 inline-flex items-center gap-2 text-eyebrow uppercase before:size-1.5 before:shrink-0 before:rounded-pill before:bg-accent {{ 'text-on-panel' if onPanel else 'text-ink' }}">{{ text }}</p>
+{%- endmacro %}
+
+{% macro arrowUpRight() -%}
+  <svg class="size-3.5" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+
+{# Bouton pilule avec pastille flèche. variant : primary (un seul par vue) | dark | outline | link #}
+{% macro button(label, href, variant = "primary", onPanel = false) -%}
+  {%- if variant == "link" -%}
+  <a href="{{ href }}" class="group inline-flex items-center gap-1.5 border-b border-current pb-1 text-label {{ 'text-on-panel' if onPanel else 'text-ink' }}">
+    <span>{{ label }}</span>
+    <svg class="size-3 transition-transform duration-200 group-hover:translate-x-0.75 motion-reduce:transition-none" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 6h9.5M6.5 2l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  {%- else -%}
+  {%- set styles = {
+    "primary": ["border-transparent bg-accent text-ink hover:bg-ivory", "bg-ink text-accent"],
+    "dark":    ["border-transparent bg-ink text-on-panel hover:bg-indigo-800", "bg-accent text-ink"],
+    "outline": ["border-ink text-ink hover:bg-surface-alt", "bg-ink text-on-panel"],
+    "outline-on-panel": ["border-line-on-panel text-on-panel hover:bg-indigo-800", "bg-on-panel text-ink"]
+  } -%}
+  {%- set key = "outline-on-panel" if (variant == "outline" and onPanel) else variant -%}
+  <a href="{{ href }}" class="group inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-pill border py-1.5 pr-1.5 pl-4.5 text-label transition-colors duration-200 motion-reduce:transition-none {{ styles[key][0] }}">
+    <span>{{ label }}</span>
+    <span class="grid size-7.5 shrink-0 place-items-center rounded-pill transition-transform duration-200 group-hover:rotate-45 motion-reduce:transition-none {{ styles[key][1] }}">{{ arrowUpRight() }}</span>
+  </a>
+  {%- endif -%}
+{%- endmacro %}
+
+{# En-tête de section : surtitre, titre h2 sur deux lignes, intro. layout : stack | split | center #}
+{% macro sectionHeading(eyebrowText, title, titleEm, intro = "", layout = "stack", onPanel = false) -%}
+  {%- set layouts = {
+    "stack":  "grid gap-6",
+    "split":  "grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-12",
+    "center": "grid justify-items-center gap-6 text-center"
+  } -%}
+  <div class="{{ layouts[layout] }}">
+    <div class="flex flex-col gap-3 {{ 'items-center' if layout == 'center' }}">
+      {% if eyebrowText %}{{ eyebrow(eyebrowText, onPanel) }}{% endif %}
+      <h2 class="m-0 font-serif text-h2 {{ 'text-on-panel' if onPanel else 'text-ink' }}">{{ richTitle(title, titleEm, onPanel) }}</h2>
+    </div>
+    {% if intro %}
+      <p class="m-0 text-body-lg {{ 'text-on-panel-muted' if onPanel else 'text-ink-muted' }}">{{ intro }}</p>
+    {% endif %}
+  </div>
+{%- endmacro %}
